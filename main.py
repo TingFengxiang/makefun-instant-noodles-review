@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
-"""Your Instant Noodles' One-Line Yelp Review of Your Life Choices — make.fun entry."""
+"""Instant-noodle review, built beat by beat."""
 
-LINE = "★★☆☆☆ Third packet this week at 2 a.m.; he calls me dinner, but I'm really the deadline he's boiling instead of sleeping."
+REVIEW_BEATS = (
+    "★★☆☆☆",
+    "Third packet this week at 2 a.m.; he calls me dinner,",
+    "but I'm really the deadline he's boiling instead of sleeping.",
+)
 
 
-def main():
-    print(LINE)
+def assemble_review(beats=REVIEW_BEATS):
+    assembled = ""
+    for beat in beats:
+        assembled = beat if not assembled else assembled + " " + beat
+    return assembled
+
+
+def emit_review():
+    print(assemble_review())
 
 
 if __name__ == "__main__":
-    main()
+    emit_review()
