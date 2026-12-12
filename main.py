@@ -9,10 +9,8 @@ REVIEW_BEATS = (
 
 
 def assemble_review(beats=REVIEW_BEATS):
-    assembled = ""
-    for beat in beats:
-        assembled = beat if not assembled else assembled + " " + beat
-    return assembled
+    # Single spaces keep the rating and both beats on one line.
+    return " ".join(beats)
 
 
 def emit_review():
